@@ -1,12 +1,14 @@
 #ifndef ORDERBOOK_H
 #define ORDERBOOK_H
 
+#include <atomic>
 #include <map>
 #include <vector>
 #include <list>
 #include <mutex>
 #include <string>
 #include <unordered_map>
+#include <stdexcept>
 
 
 struct MarketState {
