@@ -1,4 +1,5 @@
 #include "order_book.hpp"
+#include <algorithm>
 #include <iostream>
 
 OrderBook::OrderBook(double startingPrice) {
@@ -89,7 +90,7 @@ void OrderBook::internalAddOrder(Order order){
                 return;
             } 
 
-            executeTradeBalances(order, bids.begin()->second.front(), executionPrice, quantity);
+            executeTradeBalances(bids.begin()->second.front(), order, executionPrice, quantity);
             
             orderIt.quantity -= quantity;
             order.quantity -= quantity;
