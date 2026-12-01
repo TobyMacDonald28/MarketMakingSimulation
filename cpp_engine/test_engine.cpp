@@ -74,12 +74,33 @@ void test_insufficient_stock() {
     std::cout << "Insufficient stock test passed!" << std::endl;
 }
 
+void test_aggressive_sell() {
+    OrderBook ob(100.0);
+
+    ob.getAccount(1).balance = 10000.0;
+    ob.getAccount(1).stockQuantity = 0;   // buyer
+    ob.getAccount(2).balance = 10000.0;
+    ob.getAccount(2).stockQuantity = 100; // seller
+
+    ob.addOrder({101, 1, true, 100.0, 10});  // resting bid
+    ob.addOrder({102, 2, false, 100.0, 10}); // incoming sell crosses it
+
+    std::cout << "Testing aggressive sell..." << std::endl;
+    assert(ob.getAccount(1).stockQuantity == 10);
+    assert(ob.getAccount(1).balance == 10000.0 - (10 * 100.0));
+    assert(ob.getAccount(2).stockQuantity == 90);
+    assert(ob.getAccount(2).balance == 10000.0 + (10 * 100.0));
+
+    std::cout << "Aggressive sell test passed!" << std::endl;
+}
+
 int main() {
     try {
         test_simple_match();
         test_partial_fill();
         test_insufficient_funds();
         test_insufficient_stock();
+        test_aggressive_sell();
         std::cout << "All tests passed successfully!" << std::endl;
     } catch (const std::exception& e) {
         std::cerr << "Test failed with error: " << e.what() << std::endl;
